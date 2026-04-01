@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Class Are You? — Independent British Class Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!--
+  ANALYTICS: GoatCounter — no cookies, no personal data, GDPR-compliant.
+-->
+  <script data-goatcounter="https://xispra.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --bg:#F2EDE3;--paper:#FAF6EE;--ink:#1A1208;--muted:#7A6E5F;--rule:#C8B89A;
+  --accent:#C41E1E;--cream:#F5F0E8;
+  --c1:#E04A1F;--c2:#1A5240;--c3:#3D8A45;--c4:#CC1866;--c5:#2B97C6;--c6:#1C1C32;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.65;min-height:100vh;}
+
+/* NAV */
+.site-header{background:var(--ink);position:sticky;top:0;z-index:100;border-bottom:3px solid var(--accent);}
+.header-inner{max-width:960px;margin:0 auto;padding:0 1.2rem;display:flex;align-items:stretch;}
+.site-title{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:900;color:#F2EDE3;letter-spacing:0.04em;padding:0.85rem 1.2rem 0.85rem 0;border-right:1px solid rgba(255,255,255,0.15);white-space:nowrap;display:flex;align-items:center;}
+.nav-tabs{display:flex;margin-left:auto;}
+.tab-btn{background:none;border:none;font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,237,227,0.5);padding:0 1rem;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all 0.15s;white-space:nowrap;}
+.tab-btn:hover{color:rgba(242,237,227,0.85);}
+.tab-btn.active{color:#F2EDE3;border-bottom-color:var(--accent);}
+@media(max-width:580px){.site-title{display:none;}.tab-btn{padding:0 0.55rem;font-size:0.56rem;letter-spacing:0.08em;}}
+
+/* PANELS */
+.tab-panel{display:none;}.tab-panel.active{display:block;}
+
+/* HERO */
+.hero{max-width:660px;margin:0 auto;text-align:center;padding:2.5rem 1.5rem 2rem;border-bottom:2px solid var(--ink);}
+.eyebrow{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,3.4rem);font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-bottom:0.8rem;}
+.hero-deck{font-size:0.93rem;color:var(--muted);font-style:italic;line-height:1.6;margin-bottom:1.2rem;}
+
+/* CALC INTRO */
+.intro-wrap{max-width:660px;margin:0 auto;padding:1.5rem;}
+.intro-body{font-size:0.9rem;line-height:1.75;color:var(--muted);margin-bottom:1rem;}
+.intro-body strong{color:var(--ink);}
+.intro-body a,.comm-section a,.about-body a{color:var(--accent);text-decoration:none;}
+.intro-body a:hover,.comm-section a:hover,.about-body a:hover{text-decoration:underline;}
+.intro-start{text-align:center;margin-top:1.5rem;}
+
+/* PHASE LABEL */
+.phase-label{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.5rem 1.2rem;background:var(--ink);color:var(--cream);display:block;max-width:660px;margin:0 auto;}
+.phase-label.supp{background:var(--c4);}
+
+/* PROGRESS */
+.progress-wrap{max-width:660px;margin:0 auto;padding:0 1.5rem;}
+.progress-bar-row{display:flex;align-items:center;gap:0.9rem;padding:0.85rem 0;border-bottom:1px solid var(--rule);}
+.prog-label{font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--muted);letter-spacing:0.06em;white-space:nowrap;}
+.prog-track{flex:1;height:3px;background:var(--cream);border:1px solid var(--rule);}
+.prog-fill{height:100%;background:var(--accent);transition:width 0.4s ease;}
+.prog-fill.supp{background:var(--c4);}
+.survey-wrap{max-width:660px;margin:0 auto;padding:1.5rem;}
+
+/* QUESTION */
+.q-section-tag{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);}
+.q-section-tag.supp{color:var(--c4);}
+.q-num{font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);float:right;}
+.q-text{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;line-height:1.25;margin:0.35rem 0 0.25rem;clear:both;}
+.q-note{font-size:0.83rem;color:var(--muted);font-style:italic;margin-bottom:1.1rem;}
+.multi-hint{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--c5);margin-bottom:1rem;}
+
+/* OPTIONS */
+.options{display:flex;flex-direction:column;gap:0.4rem;}
+.opt{display:flex;align-items:flex-start;gap:0.65rem;padding:0.7rem 0.85rem;border:1.5px solid var(--rule);background:var(--cream);cursor:pointer;transition:all 0.12s;user-select:none;position:relative;}
+.opt:hover{border-color:var(--ink);background:var(--paper);}
+.opt.selected{border-color:var(--accent);background:#FFF5F5;}
+.opt.selected::before{content:'✦';position:absolute;left:-0.45rem;top:50%;transform:translateY(-50%);color:var(--accent);font-size:0.62rem;}
+.opt-let{font-family:'DM Mono',monospace;font-size:0.66rem;color:var(--muted);min-width:0.85rem;margin-top:0.15rem;}
+.opt.selected .opt-let{color:var(--accent);}
+.opt-txt{font-size:0.88rem;line-height:1.4;}
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid var(--rule);}
+
+/* BUTTONS */
+.btn{font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.62rem 1.3rem;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:all 0.12s;}
+.btn:hover{background:var(--ink);color:var(--paper);}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:white;}
+.btn-primary:hover{background:#8B1414;border-color:#8B1414;}
+.btn-pink{background:var(--c4);border-color:var(--c4);color:white;}
+.btn-pink:hover{background:#8B0040;border-color:#8B0040;}
+.btn:disabled{opacity:0.28;cursor:not-allowed;}
+.btn:disabled:hover{background:transparent;color:var(--ink);}
+.btn-primary:disabled:hover{background:var(--accent);color:white;}
+
+/* CHECKPOINT SCREEN */
+.checkpoint-wrap{max-width:660px;margin:0 auto;padding:1.5rem;}
+.checkpoint-header{border-bottom:3px double var(--ink);padding-bottom:1.2rem;margin-bottom:1.2rem;}
+.checkpoint-label{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:0.3rem;}
+.checkpoint-class{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,6vw,3rem);font-weight:900;line-height:1.0;letter-spacing:-0.02em;}
+.checkpoint-sub{font-size:0.88rem;color:var(--muted);font-style:italic;margin-top:0.25rem;}
+.checkpoint-body{font-size:0.88rem;line-height:1.7;color:#3A2A18;margin:1.2rem 0;}
+.checkpoint-body strong{color:var(--ink);}
+.checkpoint-missing{background:#FFF5F5;border:2px solid var(--accent);border-radius:3px;padding:0.9rem 1rem;margin:1.2rem 0;}
+.checkpoint-missing h4{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem;}
+.checkpoint-missing p{font-size:0.83rem;line-height:1.6;color:#4A2020;}
+.checkpoint-btns{display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--rule);}
+.axes-mini{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;margin:1rem 0;}
+.ax-mini{background:var(--cream);border:1.5px solid var(--rule);padding:0.7rem 0.9rem;}
+.ax-mini-label{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem;}
+.ax-mini-score{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;line-height:1;}
+.ax-mini-bar{height:3px;background:var(--rule);margin-top:0.4rem;}
+.ax-mini-fill{height:100%;background:var(--accent);transition:width 0.8s ease 0.2s;}
+
+/* RESULT */
+.result-wrap{max-width:660px;margin:0 auto;padding:1.5rem;}
+.r-header{border-bottom:3px double var(--ink);padding-bottom:1.2rem;margin-bottom:1.2rem;}
+.r-verdict{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:0.3rem;}
+.r-name{font-family:'Playfair Display',serif;font-size:clamp(2rem,7vw,3.6rem);font-weight:900;line-height:1.0;letter-spacing:-0.02em;}
+.r-sub{font-size:0.88rem;color:var(--muted);font-style:italic;margin-top:0.25rem;}
+.axes-row{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin:1.1rem 0;}
+.axis-card{background:var(--cream);border:1.5px solid var(--rule);padding:0.75rem 0.9rem;}
+.ax-label{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem;}
+.ax-score{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;line-height:1;margin-bottom:0.35rem;}
+.ax-track{height:3px;background:var(--rule);}
+.ax-fill{height:100%;background:var(--accent);transition:width 0.9s ease 0.2s;}
+.r-desc{border-left:3px solid var(--accent);padding-left:1rem;margin:1.1rem 0;font-size:0.92rem;line-height:1.7;}
+.r-traits-head{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;padding-bottom:0.35rem;border-bottom:1px solid var(--rule);margin-bottom:0.6rem;}
+.r-traits{list-style:none;display:flex;flex-direction:column;gap:0.28rem;margin-bottom:1.2rem;}
+.r-traits li{font-size:0.85rem;padding-left:0.9rem;position:relative;color:#4A3A28;line-height:1.4;}
+.r-traits li::before{content:'—';position:absolute;left:0;color:var(--accent);}
+
+/* COMPARISON BLOCKS */
+.comparison-section{margin:1.2rem 0;}
+.comp-heading{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);padding:0.4rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:0.9rem;}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;margin-bottom:0.9rem;}
+@media(max-width:480px){.comp-grid{grid-template-columns:1fr;}}
+.comp-card{background:var(--cream);border:1.5px solid var(--rule);padding:0.75rem 0.9rem;}
+.comp-card.changed{border-color:var(--c4);background:#FFF0F7;}
+.comp-card-label{font-family:'DM Mono',monospace;font-size:0.56rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem;}
+.comp-card-value{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;line-height:1.15;}
+.comp-card-note{font-size:0.75rem;color:var(--muted);font-style:italic;margin-top:0.2rem;}
+.comp-card.changed .comp-card-label{color:var(--c4);}
+.iw-delta{font-family:'DM Mono',monospace;font-size:0.72rem;padding:0.7rem 0.9rem;background:var(--cream);border:1px solid var(--rule);margin-bottom:0.8rem;}
+.iw-delta.up{border-left:4px solid var(--c4);background:#FFF0F7;}
+.iw-delta.same{border-left:4px solid var(--c3);}
+.self-report-card{background:var(--cream);border:1.5px solid var(--rule);padding:0.75rem 0.9rem;margin-bottom:0.8rem;}
+
+/* MAP */
+.r-map-wrap{background:var(--cream);border:1.5px solid var(--rule);padding:0.9rem;margin:1.1rem 0;}
+.r-map-label{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;}
+.class-map{position:relative;width:100%;aspect-ratio:2/1;background:var(--paper);border:1px solid var(--rule);overflow:hidden;}
+.map-hline,.map-vline{position:absolute;background:var(--rule);opacity:0.5;}
+.map-hline{width:100%;height:1px;top:50%;}
+.map-vline{height:100%;width:1px;left:50%;}
+.map-dot{width:8px;height:8px;border-radius:50%;background:var(--rule);position:absolute;transform:translate(-50%,-50%);}
+.map-dot.you{background:var(--accent);width:12px;height:12px;border:2px solid #8B1414;z-index:5;}
+.map-dot-lbl{position:absolute;font-family:'DM Mono',monospace;font-size:0.48rem;color:var(--muted);white-space:nowrap;transform:translateX(-50%);top:11px;left:50%;}
+.map-dot.you .map-dot-lbl{color:var(--accent);font-weight:500;}
+.map-ax{position:absolute;font-family:'DM Mono',monospace;font-size:0.5rem;color:var(--muted);}
+
+.r-caveat{font-size:0.78rem;color:var(--muted);font-style:italic;padding:0.85rem;background:var(--cream);border-left:2px solid var(--rule);margin:1rem 0;line-height:1.55;}
+.reset-row{text-align:center;margin-top:1.5rem;padding-top:1.1rem;border-top:1px solid var(--rule);display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;}
+
+/* CARDS TAB */
+.cards-header{max-width:920px;margin:0 auto;padding:2rem 1.5rem 1rem;border-bottom:2px solid var(--ink);}
+.cards-header h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;line-height:1.0;margin-bottom:0.4rem;}
+.cards-header p{font-size:0.84rem;color:var(--muted);font-style:italic;max-width:560px;}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;max-width:920px;margin:1.5rem auto 0;padding:0 1.5rem 2rem;}
+@media(max-width:700px){.card-grid{grid-template-columns:repeat(2,1fr);gap:0.9rem;}}
+@media(max-width:460px){.card-grid{grid-template-columns:1fr;}}
+.card{background:var(--paper);border-radius:6px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.1),0 0 0 1px rgba(0,0,0,0.05);display:flex;flex-direction:column;animation:cIn 0.5s ease both;}
+.card:nth-child(1){animation-delay:.04s}.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.16s}.card:nth-child(5){animation-delay:.2s}.card:nth-child(6){animation-delay:.24s}
+@keyframes cIn{from{opacity:0;transform:translateY(12px) scale(0.97);}to{opacity:1;transform:none;}}
+.card::before{content:'';display:block;height:5px;background:var(--cc);width:100%;}
+.card-fig{padding:0.9rem 0.7rem 0.4rem;display:flex;justify-content:center;align-items:flex-end;}
+.card-fig svg{width:105px;height:auto;display:block;}
+.card-body{padding:0.65rem 0.85rem 0.95rem;border-top:1.5px solid var(--rule);flex:1;}
+.card-num{font-family:'DM Mono',monospace;font-size:0.56rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:0.12rem;}
+.card-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;line-height:1.0;margin-bottom:0.3rem;}
+.card-axes{display:flex;gap:0.3rem;margin-bottom:0.45rem;flex-wrap:wrap;}
+.ax-pill{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.05em;padding:0.1rem 0.35rem;background:rgba(0,0,0,0.06);border-radius:2px;color:var(--muted);}
+.card-traits{list-style:none;display:flex;flex-direction:column;gap:0.22rem;}
+.card-traits li{font-size:0.76rem;line-height:1.35;color:#4A3A28;padding-left:0.75rem;position:relative;}
+.card-traits li::before{content:'—';position:absolute;left:0;color:var(--cc);font-weight:bold;}
+
+/* DATA TABLE */
+.data-section{max-width:920px;margin:0 auto;padding:0 1.5rem 2.5rem;}
+.data-section-inner{border-top:2px solid var(--ink);padding-top:1.5rem;}
+.data-section h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:0.4rem;}
+.data-section p{font-size:0.82rem;color:var(--muted);font-style:italic;margin-bottom:0.9rem;}
+.data-table-wrap{overflow-x:auto;}
+.data-table{width:100%;border-collapse:collapse;font-size:0.8rem;}
+.data-table th{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.42rem 0.65rem;text-align:right;background:var(--ink);color:var(--cream);}
+.data-table th:first-child{text-align:left;}
+.data-table td{padding:0.48rem 0.65rem;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums;}
+.data-table td:first-child{text-align:left;font-weight:600;}
+.data-table tr:last-child td{border-bottom:none;}
+.hi{font-weight:700;color:var(--accent);}
+.cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:0.3rem;vertical-align:middle;}
+
+/* COMMENTARY */
+.commentary-wrap{max-width:700px;margin:0 auto;padding:2rem 1.5rem 3rem;}
+.comm-hero{border-bottom:3px double var(--ink);padding-bottom:1.4rem;margin-bottom:2rem;}
+.comm-hero h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,5vw,2.8rem);font-weight:900;line-height:1.05;margin-bottom:0.5rem;}
+.comm-hero p{font-size:0.88rem;color:var(--muted);font-style:italic;line-height:1.6;}
+.comm-section{margin-bottom:2.3rem;}
+.comm-section h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:0.75rem;padding-bottom:0.35rem;border-bottom:1px solid var(--rule);}
+.comm-section p{font-size:0.88rem;line-height:1.75;color:#3A2A18;margin-bottom:0.75rem;}
+.pull-quote{font-family:'Playfair Display',serif;font-size:1.05rem;font-style:italic;line-height:1.5;border-left:4px solid var(--accent);padding:0.55rem 1.1rem;margin:1.3rem 0;color:#3A2A18;}
+.warning-box{background:#FFF5F5;border:2px solid var(--accent);border-radius:3px;padding:0.9rem 1rem;margin:1.3rem 0;}
+.warning-box h4{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem;}
+.warning-box p{font-size:0.83rem;line-height:1.6;color:#4A2020;margin:0;}
+.crit-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;margin-top:0.9rem;}
+@media(max-width:560px){.crit-grid{grid-template-columns:1fr;}}
+.crit-point{background:var(--cream);border-left:3px solid var(--rule);padding:0.85rem 0.95rem;}
+.crit-point.full{grid-column:1/-1;border-left-color:var(--accent);}
+.crit-point h4{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);margin-bottom:0.4rem;}
+.crit-point p{font-size:0.8rem;line-height:1.6;color:#4A3A28;}
+
+/* ABOUT TAB */
+.about-wrap{max-width:700px;margin:0 auto;padding:2rem 1.5rem 3rem;}
+.about-wrap h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin-bottom:1.5rem;padding-bottom:0.8rem;border-bottom:3px double var(--ink);}
+.about-section{margin-bottom:2rem;}
+.about-section h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:0.6rem;padding-bottom:0.3rem;border-bottom:1px solid var(--rule);}
+.about-body{font-size:0.88rem;line-height:1.75;color:#3A2A18;}
+.about-body p{margin-bottom:0.75rem;}
+.about-body a{color:var(--accent);}
+.about-body strong{color:var(--ink);}
+.about-body ul{margin:0.5rem 0 0.75rem 1.2rem;}
+.about-body li{margin-bottom:0.3rem;font-size:0.86rem;}
+.github-box{background:var(--cream);border:1.5px solid var(--rule);border-radius:4px;padding:1rem 1.1rem;margin-top:1rem;}
+.github-box h4{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink);margin-bottom:0.6rem;}
+.github-box p{font-size:0.83rem;line-height:1.65;color:#4A3A28;margin-bottom:0.5rem;}
+.github-box code{font-family:'DM Mono',monospace;font-size:0.78rem;background:rgba(0,0,0,0.07);padding:0.1rem 0.35rem;border-radius:2px;}
+.warranty-box{background:#FFF5F5;border:2px solid var(--rule);border-radius:3px;padding:0.9rem 1rem;margin-top:1rem;}
+.warranty-box p{font-size:0.8rem;line-height:1.6;color:#4A2020;font-style:italic;}
+.ai-badge{display:inline-flex;align-items:center;gap:0.4rem;font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.7rem;border:1px solid var(--rule);background:var(--cream);color:var(--muted);border-radius:2px;margin-top:0.5rem;}
+
+/* FOOTER */
+.site-footer{background:var(--ink);color:rgba(242,237,227,0.45);font-family:'DM Mono',monospace;font-size:0.6rem;line-height:1.6;letter-spacing:0.04em;padding:1rem 1.5rem;text-align:center;}
+.site-footer a{color:rgba(196,30,30,0.7);text-decoration:none;}.site-footer a:hover{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="site-title">Class &amp; Society</div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="showTab('calculator')">Calculator</button>
+      <button class="tab-btn" onclick="showTab('cards')">Class Profiles</button>
+      <button class="tab-btn" onclick="showTab('commentary')">Commentary</button>
+      <button class="tab-btn" onclick="showTab('about')">About</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════════ TAB 1: CALCULATOR ══════════ -->
+<div id="tab-calculator" class="tab-panel active">
+
+  <!-- INTRO -->
+  <div id="intro-screen">
+    <div class="hero">
+      <div class="eyebrow">Independent Reconstruction · 2026</div>
+      <h1>What Class<br><em>Are</em> You?</h1>
+      <p class="hero-deck">Based on the Public First / Telegraph methodology — paywalled, so reconstructed. With added questions about what they left out.</p>
+    </div>
+    <div class="intro-wrap">
+      <div class="intro-body">
+        <p>In March 2026, <em>The Daily Telegraph</em> and polling firm <a href="https://www.publicfirst.co.uk/reinterpreting-class.html" target="_blank" rel="noopener">Public First</a> published a class typology based on a 13,000-person survey, identifying <strong>six new social groups</strong> using economic and cultural capital. Their original 28-question tool requires a Telegraph subscription.</p>
+        <p>This reconstruction is based on their <a href="https://www.publicfirst.co.uk/reinterpreting-class.html" target="_blank" rel="noopener">published methodology</a>. After the first 20 questions, you'll hit a <strong>checkpoint</strong> — then 8 further questions covering inherited wealth and family assets, which the original study omits almost entirely. The final result compares your score across three different class frameworks.</p>
+        <p>Nothing leaves your browser. No data collected.</p>
+      </div>
+      <div class="intro-start">
+        <button class="btn btn-primary" onclick="startSurvey()">Begin — 20 questions →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div id="progress-bar" style="display:none">
+    <span class="phase-label" id="phase-bar-label">Part 1 — Original methodology (questions 1–20)</span>
+    <div class="progress-wrap">
+      <div class="progress-bar-row">
+        <span class="prog-label" id="prog-text">Question 1 of 20</span>
+        <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:5%"></div></div>
+        <span class="prog-label" id="prog-section">Economic</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SURVEY -->
+  <div id="survey-screen" class="survey-wrap" style="display:none">
+    <div id="q-wrapper"></div>
+  </div>
+
+  <!-- CHECKPOINT -->
+  <div id="checkpoint-screen" class="checkpoint-wrap" style="display:none">
+    <div class="checkpoint-header">
+      <div class="checkpoint-label">Provisional result — 20 questions (original methodology)</div>
+      <div class="checkpoint-class" id="ck-class-name"></div>
+      <div class="checkpoint-sub" id="ck-class-sub"></div>
+    </div>
+    <div class="axes-mini">
+      <div class="ax-mini">
+        <div class="ax-mini-label">Economic Capital</div>
+        <div class="ax-mini-score" id="ck-econ"></div>
+        <div class="ax-mini-bar"><div class="ax-mini-fill" id="ck-econ-bar" style="width:0%"></div></div>
+      </div>
+      <div class="ax-mini">
+        <div class="ax-mini-label">Cultural Capital</div>
+        <div class="ax-mini-score" id="ck-cult"></div>
+        <div class="ax-mini-bar"><div class="ax-mini-fill" id="ck-cult-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+    <p class="checkpoint-body">Based on income, savings, housing, occupation, education, language, and cultural habits — this is where Public First would place you. But their methodology has a significant structural gap.</p>
+    <div class="checkpoint-missing">
+      <h4>⚠ What's missing from the original 20 questions</h4>
+      <p>The Public First methodology does not ask about <strong>inherited wealth, family assets, parental property, or inter-generational financial transfers</strong> — the primary mechanism by which class is reproduced in 21st-century Britain. The next 8 questions address this. Your result may shift. Either way, the comparison is the point.</p>
+    </div>
+    <div class="checkpoint-btns">
+      <button class="btn btn-pink" onclick="continueSupp()">Continue — 8 supplementary questions →</button>
+      <button class="btn" onclick="skipToResult()">Skip to final result</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-screen" class="result-wrap" style="display:none">
+    <div class="r-header">
+      <div class="r-verdict">Your classification — all questions</div>
+      <div class="r-name" id="r-name"></div>
+      <div class="r-sub" id="r-sub"></div>
+    </div>
+    <div class="axes-row">
+      <div class="axis-card">
+        <div class="ax-label">Economic Capital</div>
+        <div class="ax-score" id="r-econ"></div>
+        <div class="ax-track"><div class="ax-fill" id="r-econ-bar" style="width:0%"></div></div>
+      </div>
+      <div class="axis-card">
+        <div class="ax-label">Cultural Capital</div>
+        <div class="ax-score" id="r-cult"></div>
+        <div class="ax-track"><div class="ax-fill" id="r-cult-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="r-desc" id="r-desc"></div>
+    <div class="r-traits-head">Characteristic markers of this group</div>
+    <ul class="r-traits" id="r-traits"></ul>
+
+    <!-- COMPARISONS -->
+    <div class="comparison-section">
+      <div class="comp-heading">Comparison across frameworks</div>
+      <div class="comp-grid">
+        <div class="comp-card" id="comp-original">
+          <div class="comp-card-label">Public First (20 questions)</div>
+          <div class="comp-card-value" id="comp-original-val">—</div>
+          <div class="comp-card-note">Original methodology</div>
+        </div>
+        <div class="comp-card" id="comp-adjusted">
+          <div class="comp-card-label">Adjusted (+ inherited wealth)</div>
+          <div class="comp-card-value" id="comp-adjusted-val">—</div>
+          <div class="comp-card-note" id="comp-adjusted-note">With supplementary factors</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-label">BBC Great British Class Survey (2013)</div>
+          <div class="comp-card-value" id="comp-bbc">—</div>
+          <div class="comp-card-note">Savage et al. 7-class model</div>
+        </div>
+        <div class="comp-card" id="comp-self-card">
+          <div class="comp-card-label">Your NRS self-classification</div>
+          <div class="comp-card-value" id="comp-self">—</div>
+          <div class="comp-card-note">From your final answer</div>
+        </div>
+      </div>
+      <div class="iw-delta" id="iw-delta-msg" style="display:none"></div>
+    </div>
+
+    <div class="r-map-wrap">
+      <div class="r-map-label">Position in the class landscape (economic → / cultural ↑)</div>
+      <div class="class-map" id="class-map">
+        <div class="map-hline"></div><div class="map-vline"></div>
+      </div>
+    </div>
+    <div class="r-caveat">
+      <strong>Reconstruction note:</strong> This is an independent reconstruction of the Public First methodology from their published research — not the original Telegraph tool. Their 28-question calculator is at <a href="https://www.telegraph.co.uk/news/what-class-am-i-social-class-calculator/" target="_blank" rel="noopener">telegraph.co.uk</a> (subscription required). Methodology details at <a href="https://www.publicfirst.co.uk/reinterpreting-class.html" target="_blank" rel="noopener">publicfirst.co.uk</a>. This tool makes no claim that its scoring replicates their proprietary algorithm. The 8 supplementary questions are our own addition, addressing gaps we identify in their approach. Class is messy — treat this as a starting point.
+    </div>
+    <div class="reset-row">
+      <button class="btn" onclick="resetSurvey()">↩ Retake</button>
+      <button class="btn btn-primary" onclick="showTab('commentary')">Read the critique →</button>
+    </div>
+  </div>
+
+</div><!-- /tab-calculator -->
+
+<!-- ══════════ TAB 2: CLASS PROFILES ══════════ -->
+<div id="tab-cards" class="tab-panel">
+  <div class="cards-header">
+    <h2>The Six Classes</h2>
+    <p>Visual profiles reconstructed from the Public First methodology and their published research. Class names are confirmed from the <a href="https://www.publicfirst.co.uk/reinterpreting-class.html" target="_blank" rel="noopener">Public First article</a>. Illustrations are AI-generated, sorry.</p>
+  </div>
+
+  <div class="card-grid">
+    <!-- 1 -->
+    <div class="card" style="--cc:var(--c1)">
+      <div class="card-fig" style="background:rgba(224,74,31,0.07)">
+        <svg viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="80" cy="26" rx="30" ry="8" fill="#F5C200"/>
+          <ellipse cx="80" cy="20" rx="22" ry="14" fill="#F5C200"/>
+          <path d="M58 26 Q80 32 102 26" stroke="#E04A1F" stroke-width="3" fill="none"/>
+          <circle cx="80" cy="50" r="21" fill="#C4845A"/>
+          <ellipse cx="80" cy="31" rx="18" ry="7" fill="#4A3525"/>
+          <circle cx="74" cy="48" r="2.5" fill="#3A2510"/><circle cx="86" cy="48" r="2.5" fill="#3A2510"/>
+          <path d="M71 45 Q74 43 77 45" stroke="#C4845A" stroke-width="1.2" fill="none"/>
+          <path d="M83 45 Q86 43 89 45" stroke="#C4845A" stroke-width="1.2" fill="none"/>
+          <path d="M76 59 Q80 57 84 59" stroke="#9A6040" stroke-width="1.5" fill="none"/>
+          <rect x="74" y="71" width="12" height="10" rx="3" fill="#C4845A"/>
+          <rect x="54" y="81" width="52" height="58" rx="5" fill="#5A7A9A"/>
+          <polygon points="54,81 80,81 80,139 60,139" fill="#F5C200" opacity="0.92"/>
+          <polygon points="80,81 106,81 100,139 80,139" fill="#F5C200" opacity="0.92"/>
+          <rect x="54" y="106" width="52" height="5" rx="1" fill="#E8E8D8" opacity="0.7"/>
+          <rect x="54" y="120" width="52" height="4" rx="1" fill="#E8E8D8" opacity="0.5"/>
+          <rect x="32" y="82" width="20" height="38" rx="8" fill="#5A7A9A" transform="rotate(-18 42 101)"/>
+          <rect x="14" y="110" width="22" height="17" rx="3.5" fill="#F5F5F0"/>
+          <path d="M36 114 Q44 114 44 118 Q44 124 36 124" stroke="#F5F5F0" stroke-width="3.5" fill="none"/>
+          <path d="M20 108 Q22 102 20 96" stroke="#CCC" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M27 106 Q29 100 27 94" stroke="#CCC" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <rect x="108" y="82" width="20" height="42" rx="8" fill="#5A7A9A" transform="rotate(10 118 103)"/>
+          <rect x="58" y="139" width="21" height="58" rx="4" fill="#3B5B8A"/>
+          <rect x="83" y="139" width="21" height="58" rx="4" fill="#3B5B8A"/>
+          <rect x="50" y="193" width="32" height="13" rx="5" fill="#2A1A0E"/>
+          <rect x="80" y="193" width="32" height="13" rx="5" fill="#2A1A0E"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-num">01 / 06</div>
+        <div class="card-name" style="color:var(--c1)">The Left Behind</div>
+        <div class="card-axes"><span class="ax-pill">Econ ↓ Low</span><span class="ax-pill">Culture ↓ Low</span></div>
+        <ul class="card-traits">
+          <li>Social housing or insecure rent</li>
+          <li>Few qualifications; manual or care work</li>
+          <li>41% of old E-grade falls here</li>
+          <li>Loudest political signal in Britain today</li>
+          <li>Strong but internally divided class identity</li>
+        </ul>
+      </div>
+    </div>
+    <!-- 2 -->
+    <div class="card" style="--cc:var(--c2)">
+      <div class="card-fig" style="background:rgba(26,82,64,0.07)">
+        <svg viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="80" cy="46" r="21" fill="#7A4C30"/>
+          <ellipse cx="80" cy="27" rx="20" ry="9" fill="#180800"/>
+          <rect x="60" y="33" width="40" height="8" fill="#180800"/>
+          <circle cx="74" cy="44" r="2.5" fill="#1A0800"/><circle cx="86" cy="44" r="2.5" fill="#1A0800"/>
+          <path d="M74 56 Q80 60 86 56" stroke="#5A3020" stroke-width="1.5" fill="none"/>
+          <rect x="74" y="67" width="12" height="10" rx="3" fill="#7A4C30"/>
+          <rect x="54" y="77" width="52" height="58" rx="5" fill="#1A5240"/>
+          <line x1="80" y1="77" x2="80" y2="135" stroke="#2A7A5A" stroke-width="2"/>
+          <polygon points="70,77 80,88 90,77" fill="#0E3A2A"/>
+          <rect x="54" y="95" width="6" height="30" rx="2" fill="#2A7A5A" opacity="0.6"/>
+          <rect x="100" y="95" width="6" height="30" rx="2" fill="#2A7A5A" opacity="0.6"/>
+          <rect x="108" y="77" width="20" height="38" rx="8" fill="#1A5240" transform="rotate(-35 118 96)"/>
+          <rect x="124" y="44" width="18" height="28" rx="4" fill="#111118"/>
+          <rect x="126" y="47" width="14" height="20" rx="2" fill="#22EE88"/>
+          <rect x="32" y="77" width="20" height="46" rx="8" fill="#1A5240" transform="rotate(14 42 100)"/>
+          <rect x="18" y="116" width="30" height="22" rx="5" fill="#0A3020"/>
+          <rect x="20" y="118" width="26" height="18" rx="3" fill="#153A28"/>
+          <line x1="18" y1="116" x2="38" y2="96" stroke="#0A3020" stroke-width="4"/>
+          <rect x="58" y="135" width="21" height="58" rx="5" fill="#0E2030"/>
+          <rect x="83" y="135" width="21" height="58" rx="5" fill="#0E2030"/>
+          <rect x="50" y="189" width="32" height="14" rx="7" fill="#F5F5F5"/>
+          <rect x="50" y="198" width="32" height="5" rx="2" fill="#D8D8D8"/>
+          <rect x="80" y="189" width="32" height="14" rx="7" fill="#F5F5F5"/>
+          <rect x="80" y="198" width="32" height="5" rx="2" fill="#D8D8D8"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-num">02 / 06</div>
+        <div class="card-name" style="color:var(--c2)">The Ambitious High Earners</div>
+        <div class="card-axes"><span class="ax-pill">Econ ↑ Mid–High</span><span class="ax-pill">Culture ↓ Low</span></div>
+        <ul class="card-traits">
+          <li>Rising income, often self-made</li>
+          <li>32% of old A-grade — the upwardly mobile</li>
+          <li>Trainers over loafers; phone over newspaper</li>
+          <li>Most likely to reject class labels entirely</li>
+          <li>Practical goals; cultural markers not priority</li>
+        </ul>
+      </div>
+    </div>
+    <!-- 3 -->
+    <div class="card" style="--cc:var(--c3)">
+      <div class="card-fig" style="background:rgba(61,138,69,0.07)">
+        <svg viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="80" cy="46" r="21" fill="#C88A60"/>
+          <ellipse cx="80" cy="27" rx="18" ry="8" fill="#8A8A7A"/>
+          <rect x="62" y="32" width="36" height="8" fill="#8A8A7A"/>
+          <circle cx="74" cy="44" r="7" fill="none" stroke="#8A6040" stroke-width="1.5"/>
+          <circle cx="88" cy="44" r="7" fill="none" stroke="#8A6040" stroke-width="1.5"/>
+          <line x1="81" y1="44" x2="83" y2="44" stroke="#8A6040" stroke-width="1.5"/>
+          <circle cx="74" cy="44" r="2.2" fill="#3A2510"/><circle cx="88" cy="44" r="2.2" fill="#3A2510"/>
+          <path d="M75 57 Q80 62 85 57" stroke="#9A6040" stroke-width="1.5" fill="none"/>
+          <rect x="74" y="67" width="12" height="10" rx="3" fill="#C88A60"/>
+          <rect x="52" y="77" width="56" height="58" rx="5" fill="#3D8A45"/>
+          <polygon points="70,77 80,88 90,77" fill="#2A6A32"/>
+          <rect x="28" y="80" width="22" height="46" rx="8" fill="#3D8A45" transform="rotate(-12 39 103)"/>
+          <rect x="8" y="112" width="36" height="26" rx="2" fill="#F4F0E6"/>
+          <rect x="10" y="114" width="32" height="3" rx="1" fill="#3A3A3A"/>
+          <rect x="10" y="119" width="15" height="1.5" fill="#9A9A9A"/><rect x="27" y="119" width="13" height="1.5" fill="#AAAAAA"/>
+          <rect x="10" y="122" width="15" height="1" fill="#BABABA"/><rect x="27" y="122" width="13" height="1" fill="#BABABA"/>
+          <rect x="10" y="125" width="15" height="1" fill="#BABABA"/><rect x="27" y="125" width="13" height="1" fill="#BABABA"/>
+          <rect x="10" y="128" width="15" height="1" fill="#BABABA"/><rect x="27" y="128" width="13" height="1" fill="#BABABA"/>
+          <rect x="110" y="80" width="20" height="46" rx="8" fill="#3D8A45" transform="rotate(10 120 103)"/>
+          <rect x="114" y="116" width="22" height="18" rx="3.5" fill="#F5F5F0"/>
+          <line x1="125" y1="116" x2="125" y2="134" stroke="#C41E1E" stroke-width="1.8"/>
+          <line x1="114" y1="125" x2="136" y2="125" stroke="#C41E1E" stroke-width="1.8"/>
+          <line x1="114" y1="116" x2="136" y2="134" stroke="#003BA0" stroke-width="0.8" opacity="0.4"/>
+          <path d="M136 120 Q145 120 145 125 Q145 130 136 130" stroke="#F5F5F0" stroke-width="3" fill="none"/>
+          <rect x="57" y="135" width="21" height="58" rx="4" fill="#6A5A4A"/>
+          <rect x="82" y="135" width="21" height="58" rx="4" fill="#6A5A4A"/>
+          <rect x="50" y="189" width="30" height="12" rx="5" fill="#3A2810"/>
+          <rect x="82" y="189" width="30" height="12" rx="5" fill="#3A2810"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-num">03 / 06</div>
+        <div class="card-name" style="color:var(--c3)">The Quietly Comfortable</div>
+        <div class="card-axes"><span class="ax-pill">Econ ↑ Mid–High</span><span class="ax-pill">Culture ↑ Mid–High</span></div>
+        <ul class="card-traits">
+          <li>Outright or near-outright homeowner</li>
+          <li>"Pudding," broadsheets, Union Jack mug</li>
+          <li>35% of old B-grade falls here</li>
+          <li>Largest group; politically cautious and centrist</li>
+          <li>The backbone of Middle England</li>
+        </ul>
+      </div>
+    </div>
+    <!-- 4 -->
+    <div class="card" style="--cc:var(--c4)">
+      <div class="card-fig" style="background:rgba(204,24,102,0.07)">
+        <svg viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="80" cy="28" rx="28" ry="22" fill="#180800"/>
+          <circle cx="80" cy="44" r="20" fill="#7A4838"/>
+          <circle cx="74" cy="41" r="2.8" fill="#180800"/><circle cx="86" cy="41" r="2.8" fill="#180800"/>
+          <circle cx="75.5" cy="40" r="1.1" fill="#FFF"/><circle cx="87.5" cy="40" r="1.1" fill="#FFF"/>
+          <path d="M73 52 Q80 57 87 52" stroke="#5A2818" stroke-width="1.8" fill="none"/>
+          <rect x="74" y="64" width="12" height="10" rx="3" fill="#7A4838"/>
+          <rect x="54" y="74" width="52" height="56" rx="5" fill="#3A2870"/>
+          <rect x="54" y="90" width="52" height="8" fill="#CC1866" opacity="0.5"/>
+          <rect x="54" y="108" width="52" height="8" fill="#4A88CC" opacity="0.4"/>
+          <path d="M68,74 Q80,86 92,74" fill="#241850"/>
+          <rect x="30" y="76" width="20" height="44" rx="8" fill="#3A2870" transform="rotate(-6 40 98)"/>
+          <rect x="10" y="112" width="32" height="24" rx="5" fill="#1A0848"/>
+          <rect x="12" y="114" width="28" height="20" rx="3" fill="#2A1868"/>
+          <circle cx="20" cy="124" r="4" fill="#CC1866" opacity="0.8"/>
+          <circle cx="20" cy="124" r="2" fill="#FF88AA"/>
+          <rect x="26" y="122" width="10" height="4" rx="1" fill="#4A88CC" opacity="0.7"/>
+          <line x1="10" y1="112" x2="34" y2="90" stroke="#1A0848" stroke-width="4"/>
+          <rect x="110" y="76" width="20" height="42" rx="8" fill="#3A2870" transform="rotate(4 120 97)"/>
+          <rect x="114" y="108" width="18" height="26" rx="7" fill="#F5F0E8"/>
+          <rect x="114" y="108" width="18" height="7" rx="4" fill="#8B5A30"/>
+          <rect x="52" y="130" width="25" height="62" rx="5" fill="#2A2040"/>
+          <rect x="83" y="130" width="25" height="62" rx="5" fill="#2A2040"/>
+          <rect x="46" y="188" width="34" height="14" rx="6" fill="#CC1866"/>
+          <rect x="80" y="188" width="34" height="14" rx="6" fill="#CC1866"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-num">04 / 06</div>
+        <div class="card-name" style="color:var(--c4)">The Dreamers</div>
+        <div class="card-axes"><span class="ax-pill">Econ ↓ Low–Mid</span><span class="ax-pill">Culture ↑ High</span></div>
+        <ul class="card-traits">
+          <li>High cultural capital; no property wealth</li>
+          <li>29% of D-grade, 22% of E-grade fall here</li>
+          <li>Creative, academic, or caring professions</li>
+          <li>The inverted class — habitus without capital</li>
+          <li>Heavy code-switcher; acutely class-aware</li>
+        </ul>
+      </div>
+    </div>
+    <!-- 5 -->
+    <div class="card" style="--cc:var(--c5)">
+      <div class="card-fig" style="background:rgba(43,151,198,0.07)">
+        <svg viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="80" cy="46" r="20" fill="#D4A882"/>
+          <ellipse cx="80" cy="28" rx="18" ry="9" fill="#3A2810"/>
+          <rect x="62" y="34" width="36" height="8" fill="#3A2810"/>
+          <circle cx="74" cy="44" r="2.5" fill="#3A2510"/><circle cx="86" cy="44" r="2.5" fill="#3A2510"/>
+          <path d="M70 38 Q74 36 78 38" stroke="#B08060" stroke-width="1.2" fill="none"/>
+          <path d="M82 38 Q86 36 90 38" stroke="#B08060" stroke-width="1.2" fill="none"/>
+          <path d="M75 55 Q80 53 85 55" stroke="#A07050" stroke-width="1.5" fill="none"/>
+          <rect x="74" y="66" width="12" height="10" rx="3" fill="#D4A882"/>
+          <rect x="52" y="76" width="56" height="58" rx="5" fill="#4A5A6A"/>
+          <polygon points="52,76 70,76 64,96 52,108" fill="#3A4A5A"/>
+          <polygon points="108,76 90,76 96,96 108,108" fill="#3A4A5A"/>
+          <rect x="70" y="76" width="20" height="58" fill="#E8EAE4"/>
+          <rect x="30" y="78" width="20" height="42" rx="8" fill="#4A5A6A" transform="rotate(-8 40 99)"/>
+          <rect x="14" y="98" width="20" height="30" rx="4" fill="#111120"/>
+          <rect x="16" y="101" width="16" height="22" rx="2" fill="#3A7ACA"/>
+          <circle cx="28" cy="104" r="3.5" fill="#FF3333"/>
+          <rect x="110" y="78" width="20" height="46" rx="8" fill="#4A5A6A" transform="rotate(12 120 101)"/>
+          <rect x="112" y="120" width="28" height="22" rx="4" fill="#2A2A3A"/>
+          <path d="M122 120 Q126 113 130 120" stroke="#3A3A4A" stroke-width="4" fill="none"/>
+          <rect x="57" y="134" width="21" height="58" rx="4" fill="#3A4A5A"/>
+          <rect x="82" y="134" width="21" height="58" rx="4" fill="#3A4A5A"/>
+          <rect x="50" y="188" width="30" height="13" rx="4" fill="#18181C"/>
+          <rect x="82" y="188" width="30" height="13" rx="4" fill="#18181C"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-num">05 / 06</div>
+        <div class="card-name" style="color:var(--c5)">The Just-About-Managing</div>
+        <div class="card-axes"><span class="ax-pill">Econ ↔ Mid</span><span class="ax-pill">Culture ↔ Low–Mid</span></div>
+        <ul class="card-traits">
+          <li>Mortgage under pressure or private renting</li>
+          <li>Navigating, not comfortable — not in crisis</li>
+          <li>Spread evenly across old C1/C2/D grades</li>
+          <li>The pivotal political swing group</li>
+          <li>Theresa May's touchstone; still up for grabs</li>
+        </ul>
+      </div>
+    </div>
+    <!-- 6 -->
+    <div class="card" style="--cc:var(--c6)">
+      <div class="card-fig" style="background:rgba(28,28,50,0.08)">
+        <svg viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="80" cy="46" r="20" fill="#D4A070"/>
+          <ellipse cx="80" cy="28" rx="20" ry="9" fill="#1A0800"/>
+          <rect x="60" y="34" width="40" height="8" fill="#1A0800"/>
+          <rect x="65" y="40" width="13" height="7" rx="3.5" fill="#080808"/>
+          <rect x="82" y="40" width="13" height="7" rx="3.5" fill="#080808"/>
+          <line x1="78" y1="43.5" x2="82" y2="43.5" stroke="#080808" stroke-width="1.8"/>
+          <line x1="65" y1="43.5" x2="60" y2="43.5" stroke="#080808" stroke-width="1.8"/>
+          <line x1="95" y1="43.5" x2="100" y2="43.5" stroke="#080808" stroke-width="1.8"/>
+          <path d="M74 57 Q80 62 86 57" stroke="#9A6030" stroke-width="1.5" fill="none"/>
+          <rect x="74" y="66" width="12" height="10" rx="3" fill="#D4A070"/>
+          <rect x="52" y="76" width="56" height="58" rx="5" fill="#1C1C2E"/>
+          <polygon points="52,76 70,76 66,98 52,112" fill="#101028"/>
+          <polygon points="108,76 90,76 94,98 108,112" fill="#101028"/>
+          <rect x="70" y="76" width="20" height="58" fill="#F8F8F8"/>
+          <rect x="108" y="76" width="20" height="48" rx="8" fill="#1C1C2E" transform="rotate(-8 118 100)"/>
+          <ellipse cx="136" cy="68" rx="14" ry="18" fill="none" stroke="#E8E8E0" stroke-width="2.5"/>
+          <line x1="122" y1="63" x2="150" y2="63" stroke="#E8E8E0" stroke-width="0.8" opacity="0.6"/>
+          <line x1="122" y1="68" x2="150" y2="68" stroke="#E8E8E0" stroke-width="0.8" opacity="0.6"/>
+          <line x1="122" y1="73" x2="150" y2="73" stroke="#E8E8E0" stroke-width="0.8" opacity="0.6"/>
+          <line x1="128" y1="52" x2="128" y2="84" stroke="#E8E8E0" stroke-width="0.8" opacity="0.6"/>
+          <line x1="136" y1="50" x2="136" y2="86" stroke="#E8E8E0" stroke-width="0.8" opacity="0.6"/>
+          <line x1="144" y1="52" x2="144" y2="84" stroke="#E8E8E0" stroke-width="0.8" opacity="0.6"/>
+          <rect x="132" y="86" width="8" height="22" rx="3" fill="#C4A028"/>
+          <rect x="30" y="76" width="20" height="46" rx="8" fill="#1C1C2E" transform="rotate(4 40 99)"/>
+          <ellipse cx="22" cy="130" rx="18" ry="5" fill="#E8E8E0"/>
+          <rect x="12" y="116" width="20" height="16" rx="4" fill="#F8F8F4"/>
+          <path d="M32 120 Q40 120 40 124 Q40 128 32 128" stroke="#F8F8F4" stroke-width="3" fill="none"/>
+          <ellipse cx="22" cy="116" rx="8" ry="4" fill="#4A2808"/>
+          <rect x="57" y="134" width="21" height="58" rx="4" fill="#1C1C2E"/>
+          <rect x="82" y="134" width="21" height="58" rx="4" fill="#1C1C2E"/>
+          <rect x="50" y="188" width="30" height="12" rx="4" fill="#18080A"/>
+          <path d="M53 192 Q65 188 80 192" stroke="#28181A" stroke-width="1.2" fill="none"/>
+          <rect x="82" y="188" width="30" height="12" rx="4" fill="#18080A"/>
+          <path d="M85 192 Q97 188 112 192" stroke="#28181A" stroke-width="1.2" fill="none"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-num">06 / 06</div>
+        <div class="card-name" style="color:var(--c6)">The Elite</div>
+        <div class="card-axes"><span class="ax-pill">Econ ↑ High</span><span class="ax-pill">Culture ↑ High</span></div>
+        <ul class="card-traits">
+          <li>27% of old A-grade; only 3% of E-grade</li>
+          <li>No code-switching required — ever</li>
+          <li>Private school, Oxbridge disproportionate</li>
+          <li>A notable share still self-identify as working class</li>
+          <li>Small group; outsized influence on political discourse</li>
+        </ul>
+      </div>
+    </div>
+  </div><!-- /card-grid -->
+
+  <div class="data-section">
+    <div class="data-section-inner">
+      <h3>How the new classes map onto old NRS grades</h3>
+      <p>For people in each old social grade (A–E), what percentage fall into each new class? Columns sum to ~100%. Note: the correlation between old and new is strong — undermining the headline claim that the old system is "dead."</p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>New Class</th><th>A</th><th>B</th><th>C1</th><th>C2</th><th>D</th><th>E</th></tr></thead>
+          <tbody>
+            <tr><td><span class="cdot" style="background:var(--c1)"></span>The Left Behind</td><td>3%</td><td>8%</td><td>19%</td><td>20%</td><td>31%</td><td class="hi">41%</td></tr>
+            <tr><td><span class="cdot" style="background:var(--c5)"></span>The Just-About-Managing</td><td>8%</td><td>20%</td><td>21%</td><td class="hi">20%</td><td>17%</td><td>17%</td></tr>
+            <tr><td><span class="cdot" style="background:var(--c4)"></span>The Dreamers</td><td>6%</td><td>13%</td><td>23%</td><td>26%</td><td class="hi">29%</td><td>22%</td></tr>
+            <tr><td><span class="cdot" style="background:var(--c3)"></span>The Quietly Comfortable</td><td>24%</td><td class="hi">35%</td><td>18%</td><td>11%</td><td>5%</td><td>13%</td></tr>
+            <tr><td><span class="cdot" style="background:var(--c2)"></span>The Ambitious High Earners</td><td>32%</td><td>17%</td><td>12%</td><td>15%</td><td>11%</td><td>5%</td></tr>
+            <tr><td><span class="cdot" style="background:var(--c6)"></span>The Elite</td><td class="hi">27%</td><td>8%</td><td>6%</td><td>6%</td><td>8%</td><td>3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:0.6rem">Source: <a href="https://www.publicfirst.co.uk/reinterpreting-class.html" target="_blank" rel="noopener" style="color:var(--accent)">publicfirst.co.uk/reinterpreting-class.html ↗</a></p>
+    </div>
+  </div>
+</div><!-- /tab-cards -->
+
+<!-- ══════════ TAB 3: COMMENTARY ══════════ -->
+<div id="tab-commentary" class="tab-panel">
+  <div class="commentary-wrap">
+    <div class="comm-hero">
+      <h2>The Research Behind<br>the Headlines</h2>
+      <p>A critical reading of the Public First / Telegraph class typology — who made it, who funded it, what the data actually shows, and what structural questions it quietly avoids.</p>
+    </div>
+    <div class="comm-section">
+      <h3>Who is Public First?</h3>
+      <p><a href="https://www.publicfirst.co.uk/reinterpreting-class.html" target="_blank" rel="noopener">Public First</a> is a Westminster-based research and PR firm — not an academic institution. Founded in 2016 by Rachel Wolf and James Frayne, both former Conservative advisers, it helps clients "understand and influence public opinion through research and targeted communications." Wolf co-wrote the 2019 Conservative manifesto; both founders worked with Michael Gove and Dominic Cummings. The firm was formerly based at 55 Tufton Street, home to a network of free-market lobby groups. Lobbying register clients include fracking company Cuadrilla Resources and the Internet Association (Uber, Google, Amazon). During COVID-19 the firm received over £1m in government contracts without competitive tender, some related to Brexit. James Frayne is the byline on the Telegraph piece — the firm is simultaneously conducting the research and publishing it as journalism.</p>
+      <div class="warning-box">
+        <h4>The article title as ideology</h4>
+        <p>"Mass migration and university degrees killed the old class system" frames two Conservative political anxieties as the causal explanation for class disruption before a word of the research has been read. Alternative explanations — financialisation, asset price inflation, wage suppression, inheritance concentration — are absent. The piece covers Labour, Conservative, and Reform politicians while notably omitting the Liberal Democrats, for a piece ostensibly about political representation and class.</p>
+      </div>
+    </div>
+    <div class="comm-section">
+      <h3>What the cross-tabulation data actually shows</h3>
+      <p>The ABC1C2DE breakdown in the Class Profiles tab is the most analytically revealing data in the research — and it substantially undermines the headline claim. Look at the E-grade column: 41% of E-grade people are "Left Behind," 22% are "Dreamers." The old lower end maps almost perfectly onto the new lower end. The A-grade: 27% Elite, 32% Ambitious High Earners. The old upper end maps onto the new upper end. The "new" typology is largely a rearrangement of the existing hierarchy with new labels and a cultural axis added.</p>
+      <div class="pull-quote">"One round of golf away from moving a rung up the ladder." — Public First, on their own tool. This sentence treats class as personally achievable through lifestyle choices, rather than structurally determined.</div>
+    </div>
+    <div class="comm-section">
+      <h3>What's missing: inherited wealth</h3>
+      <p>The single most important driver of class reproduction in 21st-century Britain is absent from the methodology. Inherited property, trust funds, inter-generational asset transfers, parental deposit contributions, private school funded by family wealth — none appear in the survey questions. The tool asks about your income, savings, housing tenure, and cultural habits. It does not ask whether your current economic position was enabled by family money. This omission systematically flatters the meritocratic narrative and obscures the mechanism by which the Elite reproduces itself across generations — which is precisely what the 8 supplementary questions in the calculator tab address.</p>
+    </div>
+    <div class="comm-section">
+      <h3>Methodological weaknesses</h3>
+      <div class="crit-grid">
+        <div class="crit-point full">
+          <h4>Self-selected sample</h4>
+          <p>The 13,000 people who complete a voluntary online class survey are systematically unlike the British population: more educated, more digitally engaged, more interested in class as a topic — disproportionately middle-class. The BBC's 2013 Great British Class Survey acknowledged this explicitly: their 160,000-person web sample was so biased that they commissioned a separate nationally representative follow-up. Public First does not appear to have done this.</p>
+        </div>
+        <div class="crit-point">
+          <h4>The Dreamers over-represented</h4>
+          <p>Culturally engaged and aspirationally middle-class, The Dreamers are precisely the group most likely to fill in an online class survey. This creates a feedback loop: the most visible group in the sample gets the most nuanced treatment in the typology.</p>
+        </div>
+        <div class="crit-point">
+          <h4>Circular "how others see you" method</h4>
+          <p>The innovation of asking respondents to perceive others' class used a self-selected panel — so "how others see you" becomes "how a middle-class online panel sees you," presented as a societal view.</p>
+        </div>
+        <div class="crit-point">
+          <h4>Six groups is a design choice</h4>
+          <p>Latent class analysis finds the number of groups you tell it to find. Six is a methodological decision. The BBC survey found seven. Different assumptions produce different typologies.</p>
+        </div>
+        <div class="crit-point">
+          <h4>Self-identification artefacts</h4>
+          <p>Both very rich and very poor disproportionately self-identify as "middle class" — a well-documented survey artefact. Public First presents this as an interesting finding rather than a known limitation.</p>
+        </div>
+        <div class="crit-point">
+          <h4>Telegraph readership circularity</h4>
+          <p>The quiz ran on a platform whose readership skews right-leaning and professional. Assessing the typology's "resonance" from Telegraph reader responses is circular.</p>
+        </div>
+      </div>
+    </div>
+    <div class="comm-section">
+      <h3>Who benefits from reclassification?</h3>
+      <p>The old class schema maps reasonably onto left-right political allegiances — inconvenient for the right. A new taxonomy fragmenting "the working class" into Left Behind, Just-About-Managing, and Ambitious High Earners makes class solidarity harder and specific sub-groups more addressable with targeted messaging. This was the strategic logic of "Red Wall" politics: detach traditional Labour voters by reframing their identity around culture rather than economics.</p>
+      <p>The "Left Behind" name contains an implicit theory of causation: abandoned by an abstracted process, not exploited by an identifiable class interest. Chosen over alternatives like "the poor," "the economically excluded," or the BBC's "Precariat" — all of which point toward structural causes rather than cultural abandonment by cosmopolitan elites.</p>
+      <p style="font-size:0.8rem;color:var(--muted);font-style:italic;">Further background: <a href="https://www.desmog.com/public-first/" target="_blank" rel="noopener">DeSmog database entry on Public First ↗</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB 4: ABOUT ══════════ -->
+<div id="tab-about" class="tab-panel">
+  <div class="about-wrap">
+    <h2>About This Tool</h2>
+
+    <div class="about-section">
+      <h3>What this is</h3>
+      <div class="about-body">
+        <p>This is an independent critical reconstruction of the <strong>Public First / Daily Telegraph class typology</strong> (March 2026). It is not affiliated with, endorsed by, or connected to Public First, The Daily Telegraph, or Axel Springer SE.</p>
+        <p>The class names are referenced from Public First's <a href="https://www.publicfirst.co.uk/reinterpreting-class.html" target="_blank" rel="noopener">published methodology article</a>. The original 28-question Telegraph calculator requires a subscription and is available at <a href="https://www.telegraph.co.uk/news/what-class-am-i-social-class-calculator/" target="_blank" rel="noopener">telegraph.co.uk</a>. The questions in this tool are reconstructed from the factors described in their published research — they are not copied from the Telegraph's proprietary tool, and this tool makes no claim that its scoring replicates their algorithm.</p>
+        <p>The 8 supplementary questions (on inherited wealth and family assets) are our own addition, addressing what we identify as a significant structural gap in the original methodology. The Commentary tab explains this in detail.</p>
+        <span class="ai-badge">✦ Produced with the assistance of AI (Claude, Anthropic)</span>
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h3>Illustrations</h3>
+      <div class="about-body">
+        <p>The character illustrations on the Class Profiles tab are AI-generated SVG figures, produced as original works for this tool. They are not derived from or based on the Telegraph's illustrations.</p>
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h3>The BBC Great British Class Survey (2013)</h3>
+      <div class="about-body">
+        <p>The comparison in the calculator result references the BBC's 2013 Great British Class Survey (Savage et al.), which identified <strong>seven classes</strong> using economic, social, and cultural capital:</p>
+        <ul>
+          <li><strong>Elite</strong> — very high on all three capitals (~6%)</li>
+          <li><strong>Established Middle Class</strong> — high on all three (~25%)</li>
+          <li><strong>Technical Middle Class</strong> — high economic, lower social capital (~6%)</li>
+          <li><strong>New Affluent Workers</strong> — younger, moderate, high social capital (~15%)</li>
+          <li><strong>Emergent Service Workers</strong> — young, low economic, moderate cultural (~19%)</li>
+          <li><strong>Traditional Working Class</strong> — older, moderate economic, low cultural (~14%)</li>
+          <li><strong>Precariat</strong> — low on all three capitals (~15%)</li>
+        </ul>
+        <p>The BBC mapping in this tool is approximate — the original survey also measured social capital (breadth of social contacts) which we don't capture here.</p>
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h3>Visitor analytics</h3>
+      <div class="about-body">
+        <p>This tool uses <strong>GoatCounter</strong> for privacy-respecting visitor counts — no cookies, no personal data, no consent banner needed. GoatCounter counts page views via server-side aggregation only; it cannot identify individuals. It is GDPR-compliant by design and open source.</p>
+        <p>You can view aggregate visit counts, referring sites, and countries at the GoatCounter dashboard. No data is shared with third parties.</p>
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h3>Warranty disclaimer</h3>
+      <div class="about-body">
+        <div class="warranty-box">
+          <p>This tool is provided "as is," without warranty of any kind, express or implied. The scoring model is an independent reconstruction and does not replicate the Telegraph's proprietary algorithm. Results are indicative only — class is a complex, contested, and multi-dimensional social phenomenon that no quiz can definitively determine. The class names and typology are Public First's intellectual framework; the questions, scoring, descriptions, and illustrations in this tool are independent works of commentary and criticism. This tool is not intended as social science research and should not be cited as such. The supplementary questions on inherited wealth represent the authors' own analytical additions, not a validated methodology.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FEEDBACK STRIP -->
+<div style="background:var(--cream);border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);padding:0.9rem 1.5rem;text-align:center;">
+  <span style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;color:var(--muted);">
+    Found an error? Have a suggestion? Know what the missing 8 Telegraph questions might be? →
+    <a href="https://github.com/xispra-me/telegraphing-class/issues/new" target="_blank" rel="noopener"
+       style="color:var(--accent);text-decoration:none;font-weight:500;"
+       onclick="track('feedback/github-issues','Feedback: GitHub Issues link clicked')">
+      Open an issue on GitHub ↗
+    </a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/xispra-me/telegraphing-class" target="_blank" rel="noopener"
+       style="color:var(--accent);text-decoration:none;"
+       onclick="track('feedback/github-repo','Feedback: GitHub repo link clicked')">
+      View source ↗
+    </a>
+  </span>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  Independent critical reconstruction · <a href="https://www.publicfirst.co.uk/reinterpreting-class.html" target="_blank" rel="noopener">publicfirst.co.uk</a> · <a href="https://www.telegraph.co.uk/news/what-class-am-i-social-class-calculator/" target="_blank" rel="noopener">Original 28-question tool (subscription)</a> · No cookies · No personal data collected · Analytics by <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> · MIT licence
+</footer>
+
+<script>
+// ══════════ ANALYTICS ══════════
+function track(path, title){
+  try {
+    if(window.goatcounter && window.goatcounter.count){
+      window.goatcounter.count({ path: path, title: title, event: true });
+    }
+  } catch(e){}
+}
+
+// ══════════ TAB SWITCHING ══════════
+const TAB_LABELS = {
+  calculator: 'Tab: Calculator',
+  cards: 'Tab: Class Profiles',
+  commentary: 'Tab: Commentary',
+  about: 'Tab: About'
+};
+function showTab(n){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+n).classList.add('active');
+  document.querySelector(`[onclick="showTab('${n}')"]`).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  track('tab/'+n, TAB_LABELS[n]||n);
+}
+
+// ══════════ QUESTION DATA ══════════
+const Qs = [
+  // ── PART 1: ORIGINAL METHODOLOGY (Q1–20) ──
+  {s:'Economic',t:'What is your approximate annual household income (before tax)?',n:'Include all earners.',
+   o:[{t:'Under £16,000',e:0,c:0},{t:'£16,000–£28,000',e:15,c:0},{t:'£28,000–£42,000',e:30,c:0},
+      {t:'£42,000–£65,000',e:55,c:0},{t:'£65,000–£100,000',e:75,c:0},{t:'£100,000–£200,000',e:88,c:0},{t:'Over £200,000',e:100,c:0}]},
+  {s:'Economic',t:'How much do you have in savings and investments (excluding your home)?',n:'Include ISAs, accessible pensions, other assets.',
+   o:[{t:'Nothing, or in debt',e:0,c:0},{t:'Under £5,000',e:8,c:0},{t:'£5,000–£25,000',e:22,c:0},
+      {t:'£25,000–£100,000',e:45,c:0},{t:'£100,000–£500,000',e:70,c:0},{t:'Over £500,000',e:90,c:0}]},
+  {s:'Economic',t:'What is your housing situation?',n:null,
+   o:[{t:'I own my home outright',e:85,c:0},{t:'I have a mortgage',e:55,c:0},{t:'I rent privately',e:20,c:0},
+      {t:'I rent from a council or housing association',e:5,c:0},{t:'I live with family rent-free',e:15,c:0},{t:'Other arrangement',e:10,c:0}]},
+  {s:'Economic',t:'What type of home do you live in?',n:'Public First found housing type strongly signals class to others.',
+   o:[{t:'Detached house (4+ bedrooms)',e:80,c:0},{t:'Detached house (2–3 bedrooms)',e:60,c:0},{t:'Semi-detached house',e:40,c:0},
+      {t:'Terraced house',e:28,c:0},{t:'Flat or apartment',e:18,c:0},{t:'Farmhouse, barn conversion, or country house',e:90,c:20}]},
+  {s:'Economic',t:'How would you describe your current financial situation?',n:null,
+   o:[{t:'Very difficult — I struggle to make ends meet',e:0,c:0},{t:'I manage, but there is little left over',e:12,c:0},
+      {t:'I can cover the essentials and a few extras',e:30,c:0},{t:'I feel fairly comfortable',e:55,c:0},
+      {t:'I feel financially comfortable without real worry',e:75,c:0},{t:'Money is not something I think about',e:95,c:0}]},
+  {s:'Occupation',t:'What is your occupation, or the one you most recently held?',n:null,
+   o:[{t:'Senior manager, director, or executive',e:70,c:10},{t:'Senior legal or senior public sector professional',e:65,c:25},
+      {t:'Professional (doctor, lawyer, architect, engineer)',e:60,c:20},{t:'Academic, researcher, or teacher',e:35,c:40},
+      {t:'Creative, arts, or media professional',e:25,c:50},{t:'Technical or IT specialist',e:45,c:10},
+      {t:'Administrative or clerical',e:25,c:5},{t:'Skilled trade (electrician, plumber, carpenter etc.)',e:30,c:0},
+      {t:'Sales, service, or care work',e:12,c:0},{t:'Manual or unskilled labour',e:5,c:0},
+      {t:'Self-employed / small business owner',e:40,c:5},{t:'Not currently working / retired',e:0,c:0}]},
+  {s:'Education',t:'What is your highest level of education?',n:null,
+   o:[{t:'No formal qualifications',e:0,c:0},{t:'GCSEs or equivalent',e:5,c:5},{t:'A-levels or equivalent',e:10,c:12},
+      {t:'Undergraduate degree',e:20,c:25},{t:'Undergraduate degree (Russell Group / Oxbridge)',e:25,c:35},
+      {t:'Postgraduate qualification',e:28,c:35},{t:'PhD or doctorate',e:25,c:45}]},
+  {s:'Education',t:'What kind of school did you attend for secondary education?',n:'School type is a strong marker of how others perceive your class.',
+   o:[{t:'State comprehensive',e:10,c:5},{t:'Grammar school (selective state)',e:15,c:15},
+      {t:'State academy or specialist school',e:10,c:8},{t:'Independent / private school',e:30,c:30},
+      {t:'Major public school (Eton, Harrow, Winchester etc.)',e:40,c:45},{t:'Educated abroad or home-schooled',e:20,c:20}]},
+  {s:'Education',t:"What was your parents' occupation when you were growing up?",n:null,
+   o:[{t:'Professional, managerial, or executive',e:20,c:15},{t:'Lower professional or supervisory',e:12,c:8},
+      {t:'Skilled trade or craft',e:8,c:0},{t:'Semi-skilled or unskilled manual',e:3,c:0},
+      {t:'Service or care work',e:3,c:0},{t:'Not working / on benefits',e:0,c:0},{t:'Business owners or farmers',e:18,c:10}]},
+  {s:'Language',t:'What do you call the room where you watch television in the evenings?',n:'Language is one of the most reliable class signals in this research.',
+   o:[{t:'The drawing room',e:0,c:50},{t:'The sitting room',e:0,c:40},{t:'The lounge',e:0,c:15},
+      {t:'The living room',e:0,c:10},{t:'The front room',e:0,c:5},{t:'The TV room',e:0,c:5}]},
+  {s:'Language',t:'What do you call the course after the main meal?',n:null,
+   o:[{t:'Pudding',e:0,c:42},{t:'Dessert',e:0,c:18},{t:'Afters',e:0,c:6},{t:'Sweet',e:0,c:6},{t:'No specific term',e:0,c:8}]},
+  {s:'Language',t:'What do you call the midday meal?',n:null,
+   o:[{t:'Lunch',e:0,c:30},{t:'Dinner',e:0,c:8}]},
+  {s:'Language',t:'What do you call the evening meal?',n:null,
+   o:[{t:'Dinner',e:0,c:28},{t:'Supper',e:0,c:45},{t:'Tea',e:0,c:5}]},
+  // Q14 — MULTI-SELECT
+  {s:'Culture',t:'Which of these activities do you do at least occasionally?',n:'Select all that apply.',multi:true,
+   o:[{t:'Opera, classical concerts, or ballet',c:55},{t:'Shooting or hunting',c:52},
+      {t:'Horse riding or equestrian sports',c:48},{t:'Theatre or contemporary art galleries',c:38},
+      {t:'Rugby, cricket, or golf',c:30},{t:'Yoga or pilates',c:20},
+      {t:'Watching football (live or pub)',c:8},{t:'Gaming, esports, or streaming',c:5},
+      {t:'DIY, fishing, or darts',c:4},{t:'None of the above',c:0,exclusive:true}]},
+  {s:'Culture',t:'What is your primary source of news?',n:null,
+   o:[{t:'FT, The Economist, or specialist press',e:0,c:48},{t:'Broadsheet papers (Guardian, Times, Telegraph etc.)',e:0,c:35},
+      {t:'BBC News or Channel 4 News',e:0,c:22},{t:'Mid-market press (Mail, Express)',e:0,c:10},
+      {t:'Tabloids (Sun, Mirror)',e:0,c:3},{t:'Social media, YouTube, or podcasts',e:0,c:12},{t:'I don\'t really follow news',e:0,c:0}]},
+  {s:'Culture',t:'Where do you typically go on holiday?',n:null,
+   o:[{t:'Long-haul or luxury (business class, private villa)',e:30,c:25},{t:'European city breaks or boutique travel',e:15,c:30},
+      {t:'Package holiday (Canaries, Greece, Turkey)',e:8,c:5},{t:'UK breaks (cottage, camping, caravan)',e:5,c:8},
+      {t:'Staying with family or friends',e:0,c:5},{t:'I rarely or never take holidays',e:0,c:0}]},
+  {s:'Attitude',t:'How financially comfortable was your upbringing, compared to those around you?',n:null,
+   o:[{t:'Very comfortable — we wanted for nothing',e:15,c:10},{t:'Comfortable enough — no real hardship',e:10,c:5},
+      {t:'Mixed — sometimes tight, sometimes fine',e:5,c:0},{t:'Difficult — money was often short',e:0,c:0},{t:'Very difficult — genuine poverty',e:0,c:0}]},
+  {s:'Attitude',t:'Do you act differently — in manner, language, or behaviour — in professional settings?',n:'Code-switching is a marker of class anxiety.',
+   o:[{t:'Not at all — I behave the same everywhere',e:0,c:15},{t:'Slightly — I sharpen my vocabulary a bit',e:0,c:5},
+      {t:'Yes, moderately — I adopt a different register',e:0,c:0},{t:'Yes, significantly — it feels quite effortful',e:0,c:-5}]},
+  {s:'Attitude',t:'How would you describe yourself, unprompted?',n:null,
+   o:[{t:'Working class, and proud of it',e:0,c:0},{t:'Working class, though it\'s complicated',e:5,c:5},
+      {t:'Middle class',e:20,c:15},{t:'Upper-middle class',e:30,c:20},
+      {t:'I don\'t identify with class labels',e:10,c:20},{t:'It\'s complicated — I\'ve moved between classes',e:10,c:15}]},
+  {s:'Attitude',t:'Would most people who met you consider you "posh"?',n:null,
+   o:[{t:'Definitely yes',e:10,c:40},{t:'Probably yes',e:5,c:28},{t:'Probably not',e:0,c:10},
+      {t:'Definitely not',e:0,c:0},{t:'Depends entirely on the room I\'m in',e:0,c:18}]},
+
+  // ── PART 2: SUPPLEMENTARY — INHERITED WEALTH (Q21–28) ──
+  {s:'Inherited Wealth',supp:true,t:'Did you receive a significant financial gift or inheritance from family?',n:'Gifts of any kind — cash, property, investments — at any point in your life.',
+   o:[{t:'Nothing significant, or not applicable',e:0,iw:0},{t:'Under £10,000',e:0,iw:5},
+      {t:'£10,000–£50,000 (e.g. deposit help)',e:0,iw:20},{t:'£50,000–£200,000',e:0,iw:45},
+      {t:'Over £200,000',e:0,iw:75},{t:'Not yet, but I expect to receive a significant inheritance',e:0,iw:30}]},
+  {s:'Inherited Wealth',supp:true,t:'Did family pay your school or university fees?',n:null,
+   o:[{t:'All state-funded — school and university',e:0,iw:0},{t:'State school but family helped with university costs',e:0,iw:10},
+      {t:'Grammar school, then state university',e:0,iw:5},{t:'Private school fees paid by family',e:0,iw:25},
+      {t:'Both private school and university funded by family',e:0,iw:35},{t:'Not applicable',e:0,iw:0}]},
+  {s:'Inherited Wealth',supp:true,t:'Did family connections play a significant role in your career start?',n:null,
+   o:[{t:'No — entirely on own merit and applications',e:0,iw:0},{t:'Minor — some introductions were made',e:0,iw:5},
+      {t:'Significant — the family network opened key doors',e:0,iw:15},{t:'I work in or took over the family business',e:0,iw:20},
+      {t:'Hard to say / not applicable',e:0,iw:0}]},
+  {s:'Inherited Wealth',supp:true,t:'Do you own any property beyond your main residence?',n:null,
+   o:[{t:'No',e:0,iw:0},{t:'A holiday or second home',e:0,iw:30},{t:'A buy-to-let property',e:0,iw:35},
+      {t:'Multiple rental properties',e:0,iw:60},{t:'Significant property portfolio or land',e:0,iw:90},
+      {t:"I don't own my main home either",e:0,iw:0}]},
+  {s:'Inherited Wealth',supp:true,t:'Does your wider family (parents, grandparents) own significant property or assets?',n:null,
+   o:[{t:'Not to my knowledge',e:0,iw:0},{t:'They own their home outright',e:0,iw:10},
+      {t:'They own additional property',e:0,iw:25},{t:'Significant property or investment portfolio',e:0,iw:45},
+      {t:'Substantial inherited land or estate',e:0,iw:65},{t:"I don't know / prefer not to say",e:0,iw:5}]},
+  {s:'Inherited Wealth',supp:true,t:'What is your estimated total household net worth? (property value minus mortgage, plus savings and investments)',n:null,
+   o:[{t:'Negative — in debt overall',e:0,iw:-5},{t:'Under £50,000',e:0,iw:5},{t:'£50,000–£200,000',e:0,iw:20},
+      {t:'£200,000–£500,000',e:0,iw:45},{t:'£500,000–£1,000,000',e:0,iw:70},
+      {t:'Over £1,000,000',e:0,iw:95},{t:"I don't know / prefer not to say",e:0,iw:10}]},
+  {s:'Inherited Wealth',supp:true,t:'How did you primarily get onto (or why have you stayed off) the property ladder?',n:null,
+   o:[{t:'Own savings only — no family help',e:0,iw:0},{t:'Family helped with deposit or acted as guarantor',e:0,iw:20},
+      {t:'Inherited or was gifted a property',e:0,iw:50},{t:"Haven't managed to buy",e:0,iw:0},
+      {t:'Chose to rent / not interested in owning',e:0,iw:5},{t:'I live in social housing',e:0,iw:0}]},
+  {s:'Inherited Wealth',supp:true,t:'Do you expect to receive a significant inheritance in future?',n:'Include property, money, shares, or other assets.',
+   o:[{t:'No — nothing significant expected',e:0,iw:0},{t:'Possibly — unsure of scale',e:0,iw:10},
+      {t:'Yes — modest amount (under £100,000)',e:0,iw:20},{t:'Yes — significant (£100,000–£500,000)',e:0,iw:40},
+      {t:'Yes — very significant (over £500,000, property etc.)',e:0,iw:70},{t:'Already received it',e:0,iw:30}]},
+
+  // ── Q29: SELF-CLASSIFICATION ──
+  {s:'Old System',supp:true,t:'In the traditional British NRS social grade system, where would you place yourself?',
+   n:'A = higher managerial/professional · B = intermediate managerial · C1 = supervisory/clerical · C2 = skilled manual · D = semi-skilled/unskilled · E = lowest grade/unemployed',nrs:true,
+   o:[{t:'A — Higher managerial, administrative, or professional',nrsCat:'A'},{t:'B — Intermediate managerial, administrative, or professional',nrsCat:'B'},
+      {t:'C1 — Supervisory, clerical, or junior managerial',nrsCat:'C1'},{t:'C2 — Skilled manual workers',nrsCat:'C2'},
+      {t:'D — Semi-skilled and unskilled manual workers',nrsCat:'D'},{t:'E — Casual workers, state pensioners, long-term unemployed',nrsCat:'E'},
+      {t:'I reject or don\'t use these categories',nrsCat:'—'}]}
+];
+
+const ORIG_COUNT = 20;
+const SUPP_START = 20; // Q21 is index 20
+const TOTAL = Qs.length; // 29
+
+const CLASSES = [
+  {name:'The Elite',sub:'High economic · High cultural',
+   desc:'You sit at the apex of both wealth and cultural fluency. Income, assets, and housing at the top; cultural institutions feel like home. Others read you as posh almost instinctively. This group is small but disproportionately shapes political and media life. Fascinatingly, a significant share still self-identify as "working class" — the British reluctance to admit privilege running characteristically deep.',
+   traits:['Outright homeownership; likely detached, multi-bedroom','Private schooling; Oxbridge disproportionately represented','"Pudding," "sitting room," "supper" — the full vocabulary set','Theatre, opera, or shooting as leisure','Money is not something that requires thought','No code-switching required — they are the room'],
+   eL:70,eH:100,cL:58,cH:100,mx:85,my:80,bbcEq:'Elite'},
+  {name:'The Ambitious High Earners',sub:'High economic · Lower cultural',
+   desc:'Financially solid or rising — but the cultural markers aren\'t there. "Living room," "dessert," trainers over loafers, practical leisure. Often self-made or first-generation at this income level, and proud of it. Public First found this group sits economically near the top while diverging sharply on cultural signals. Most likely of any group to reject the entire concept of class.',
+   traits:['Strong income; growing savings; mortgage or outright owner','State educated, results-oriented mindset','Mid-register vocabulary; pragmatic, not pretentious','Phone, trainers, and practical sport over highbrow leisure','Financially comfortable; not particularly class-conscious','Draws 32% from old A-grade — the upwardly mobile engine'],
+   eL:55,eH:90,cL:5,cH:42,mx:72,my:22,bbcEq:'Technical Middle Class'},
+  {name:'The Quietly Comfortable',sub:'Mid–high economic · Mid–high cultural',
+   desc:'The backbone of Middle England. Financially settled, culturally middle-class, homeowners, broadsheet readers. The most stable relationship to class identity in the typology — comfortable both economically and culturally. The largest group, and the most likely to use terms like "pudding" regardless of income. Politically cautious, centrist, and broadly satisfied.',
+   traits:['Outright or near-outright homeowner; detached likely','State educated but absorbed middle-class cultural norms','"Pudding," broadsheets, Union Jack mug — language has shifted','Comfortable, unhurried leisure: BBC, walking, gardening','Financially secure without drama or anxiety','35% of old B-grade falls here — the core Middle England'],
+   eL:40,eH:78,cL:38,cH:75,mx:58,my:58,bbcEq:'Established Middle Class'},
+  {name:'The Dreamers',sub:'Low–mid economic · High cultural',
+   desc:'The most analytically interesting group — and the most structurally revealing. High cultural capital, little or no property wealth. Culturally fluent in spaces associated with the middle class, but without financial cushioning. Creative, academic, or caring professions common. Draws 29% from old D-grade — an unexpected finding. In Bourdieusian terms: habitus has outrun capital.',
+   traits:['High cultural aspiration; no property wealth','Creative, academic, or caring profession','Fluent in middle-class cultural spaces; cash-poor','Draws heavily from D/E grades — structurally disadvantaged','First-gen access to cultural institutions is common','The inverted class: the mirror image of the merely-rich'],
+   eL:8,eH:52,cL:52,cH:98,mx:28,my:75,bbcEq:'Emergent Service Workers'},
+  {name:'The Just-About-Managing',sub:'Mid economic · Low–mid cultural',
+   desc:'Neither comfortable nor struggling dramatically — managing, navigating, worrying about the future. The condition of managed anxiety. Theresa May named this group in 2016 and it stuck because it named something real. Distributed relatively evenly across old NRS grades — not a class by the old measures but a condition. The pivotal swing group in modern British politics; available to any party that addresses economic anxiety credibly.',
+   traits:['Private renter or mortgage under pressure','Neither comfortable nor in crisis','Financially anxious, especially around housing costs','Spread across old C1/C2/D grades evenly','Class-conscious but not ideologically committed','Theresa May\'s touchstone; Keir Starmer\'s challenge'],
+   eL:22,eH:58,cL:5,cH:38,mx:40,my:28,bbcEq:'Traditional Working Class'},
+  {name:'The Left Behind',sub:'Low economic · Low cultural',
+   desc:'Low income, few savings, insecure housing, limited formal education, leisure constrained by cost. The strongest correlation between old and new typologies: 41% of old E-grade falls here, substantially undermining the headline that the old class system is "dead." Simultaneously the most clearly defined by outsiders and the most internally divided — many reject the "left behind" framing even while living its conditions. The smallest group; the loudest political signal.',
+   traits:['Social housing or unstable private renting','Left school with few qualifications','Very limited leisure due to cost and time','Financially stretched or in debt','41% of old E-grade — the old system is very much alive','Deep class-consciousness; often combined with class resentment'],
+   eL:0,eH:28,cL:0,cH:28,mx:12,my:12,bbcEq:'Precariat'}
+];
+
+const BBC_CLASSES = [
+  {name:'Elite',eMin:75,cMin:65},
+  {name:'Established Middle Class',eMin:50,cMin:50},
+  {name:'Technical Middle Class',eMin:50,cMin:28},
+  {name:'New Affluent Workers',eMin:34,cMin:38},
+  {name:'Emergent Service Workers',eMin:0,cMin:28},
+  {name:'Traditional Working Class',eMin:24,cMin:0},
+  {name:'Precariat',eMin:0,cMin:0}
+];
+
+function getBBCClass(e,c){
+  for(const bc of BBC_CLASSES){
+    if(e>=bc.eMin && c>=bc.cMin) return bc.name;
+  }
+  return 'Precariat';
+}
+
+// State
+let ans = [], curQ = 0;
+let provEcon = 0, provCult = 0, provClass = null;
+let iwScore = 0;
+let skippedSupp = false;
+const LETS = 'abcdefghijklmnopqrstuvwxyz';
+
+function startSurvey(){
+  document.getElementById('intro-screen').style.display='none';
+  document.getElementById('progress-bar').style.display='block';
+  document.getElementById('survey-screen').style.display='block';
+  ans = Qs.map(q => q.multi ? [] : null);
+  track('survey/start', 'Survey: Started');
+  renderQ(0);
+}
+
+function renderQ(i){
+  curQ = i;
+  const q = Qs[i];
+  const isSupp = q.supp || false;
+  const isMulti = q.multi || false;
+
+  // Update phase bar
+  if(isSupp){
+    document.getElementById('phase-bar-label').textContent = i < TOTAL-1
+      ? 'Part 2 — Supplementary: Inherited wealth & assets (questions 21–28)'
+      : 'Final question — old-style self-classification';
+    document.getElementById('phase-bar-label').className = 'phase-label supp';
+    document.getElementById('prog-fill').className = 'prog-fill supp';
+  }
+
+  const pct = Math.round(((i+1)/TOTAL)*100);
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-text').textContent = `Question ${i+1} of ${TOTAL}`;
+  document.getElementById('prog-section').textContent = q.s;
+
+  const isAnswered = isMulti ? (ans[i].length > 0) : (ans[i] !== null);
+
+  document.getElementById('q-wrapper').innerHTML = `
+    <div>
+      <span class="q-section-tag ${isSupp?'supp':''}">${q.s}</span>
+      <span class="q-num">${i+1} / ${TOTAL}</span>
+      <div class="q-text">${q.t}</div>
+      ${q.n ? `<div class="q-note">${q.n}</div>` : ''}
+      ${isMulti ? '<div class="multi-hint">✓ Select all that apply</div>' : ''}
+      <div class="options">
+        ${q.o.map((o,j) => {
+          const sel = isMulti ? ans[i].includes(j) : ans[i]===j;
+          return `<div class="opt ${sel?'selected':''}" onclick="pick(${i},${j},${isMulti})">
+            <span class="opt-let">${LETS[j]}</span>
+            <span class="opt-txt">${o.t}</span>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="nav-row">
+        <button class="btn" onclick="goBack()" ${i===0?'disabled':''}>← Back</button>
+        <button class="btn ${isSupp?'btn-pink':'btn-primary'}" id="nxt" onclick="goNext()" ${!isAnswered?'disabled':''}>
+          ${i===TOTAL-1?'See results →':'Next →'}
+        </button>
+      </div>
+    </div>`;
+}
+
+function pick(qi, oi, isMulti){
+  const q = Qs[qi];
+  if(isMulti){
+    const excl = q.o[oi].exclusive;
+    if(excl){
+      ans[qi] = ans[qi].includes(oi) ? [] : [oi];
+    } else {
+      // Remove "none" if selecting something real
+      const noneIdx = q.o.findIndex(o=>o.exclusive);
+      ans[qi] = ans[qi].filter(i=>i!==noneIdx);
+      if(ans[qi].includes(oi)) ans[qi] = ans[qi].filter(i=>i!==oi);
+      else ans[qi] = [...ans[qi], oi];
+    }
+    document.querySelectorAll('.opt').forEach((el,j)=>{
+      el.classList.toggle('selected', ans[qi].includes(j));
+    });
+  } else {
+    ans[qi] = oi;
+    document.querySelectorAll('.opt').forEach((el,j)=>el.classList.toggle('selected',j===oi));
+  }
+  const isAnswered = isMulti ? ans[qi].length > 0 : true;
+  document.getElementById('nxt').disabled = !isAnswered;
+}
+
+function goNext(){
+  const isAnswered = Qs[curQ].multi ? ans[curQ].length > 0 : ans[curQ] !== null;
+  if(!isAnswered) return;
+  if(curQ === ORIG_COUNT - 1){
+    // Hit checkpoint after Q20
+    calcProvisional();
+    showCheckpoint();
+  } else if(curQ < TOTAL - 1){
+    renderQ(curQ + 1);
+  } else {
+    showResult();
+  }
+}
+
+function goBack(){
+  if(curQ > 0){
+    // If going back from first supp question, go back to survey/checkpoint
+    if(curQ === SUPP_START){
+      document.getElementById('survey-screen').style.display='block';
+      document.getElementById('checkpoint-screen').style.display='none';
+      renderQ(ORIG_COUNT - 1);
+    } else {
+      renderQ(curQ - 1);
+    }
+  }
+}
+
+function calcProvisional(){
+  let re=0, rc=0, me=0, mc=0;
+  for(let qi=0; qi<ORIG_COUNT; qi++){
+    const q=Qs[qi];
+    if(q.multi){
+      if(ans[qi].length>0){
+        const cVals = ans[qi].map(j=>q.o[j].c||0);
+        rc += Math.max(...cVals);
+      }
+      const maxC = Math.max(...q.o.map(o=>o.c||0));
+      mc += maxC;
+    } else {
+      if(ans[qi]!==null){
+        re += q.o[ans[qi]].e||0;
+        rc += q.o[ans[qi]].c||0;
+      }
+      me += Math.max(...q.o.map(o=>o.e||0));
+      mc += Math.max(...q.o.map(o=>o.c||0));
+    }
+  }
+  provEcon = Math.round((re/me)*100);
+  provCult = Math.round((rc/mc)*100);
+  provClass = findClass(provEcon, provCult);
+}
+
+function showCheckpoint(){
+  document.getElementById('survey-screen').style.display='none';
+  document.getElementById('checkpoint-screen').style.display='block';
+  track('survey/checkpoint', 'Survey: Reached checkpoint (20 questions complete) — '+provClass.name);
+  document.getElementById('ck-class-name').textContent = provClass.name;
+  document.getElementById('ck-class-sub').textContent = provClass.sub;
+  document.getElementById('ck-econ').textContent = provEcon+'%';
+  document.getElementById('ck-cult').textContent = provCult+'%';
+  setTimeout(()=>{
+    document.getElementById('ck-econ-bar').style.width = provEcon+'%';
+    document.getElementById('ck-cult-bar').style.width = provCult+'%';
+  },100);
+}
+
+function continueSupp(){
+  document.getElementById('checkpoint-screen').style.display='none';
+  document.getElementById('survey-screen').style.display='block';
+  skippedSupp = false;
+  track('survey/supp-start', 'Survey: Continued to supplementary questions');
+  renderQ(SUPP_START);
+}
+
+function skipToResult(){
+  skippedSupp = true;
+  // Fill supplementary answers as null
+  for(let i=SUPP_START;i<TOTAL;i++) ans[i]=null;
+  document.getElementById('checkpoint-screen').style.display='none';
+  track('survey/supp-skipped', 'Survey: Skipped supplementary questions');
+  calcAndShowResult();
+}
+
+function showResult(){
+  calcAndShowResult();
+}
+
+function calcAndShowResult(){
+  // Full score (original 20)
+  let re=0, rc=0, me=0, mc=0;
+  for(let qi=0; qi<ORIG_COUNT; qi++){
+    const q=Qs[qi];
+    if(q.multi){
+      if(ans[qi] && ans[qi].length>0){
+        const cVals = ans[qi].map(j=>q.o[j].c||0);
+        rc += Math.max(...cVals);
+      }
+      mc += Math.max(...q.o.map(o=>o.c||0));
+    } else {
+      if(ans[qi]!==null){ re+=q.o[ans[qi]].e||0; rc+=q.o[ans[qi]].c||0; }
+      me+=Math.max(...q.o.map(o=>o.e||0)); mc+=Math.max(...q.o.map(o=>o.c||0));
+    }
+  }
+  const origEcon=Math.round((re/me)*100), origCult=Math.round((rc/mc)*100);
+  const origClass = findClass(origEcon, origCult);
+
+  // Inherited wealth score
+  let iw=0;
+  for(let qi=SUPP_START; qi<TOTAL-1; qi++){
+    if(ans[qi]!==null) iw += (Qs[qi].o[ans[qi]].iw||0);
+  }
+  iw=Math.max(0,Math.min(100,iw));
+  const adjEcon = Math.min(100, origEcon + Math.round(iw*0.35));
+  const adjClass = findClass(adjEcon, origCult);
+
+  // NRS self-report (Q29)
+  let nrsSelf='—';
+  const lastQ=Qs[TOTAL-1];
+  if(ans[TOTAL-1]!==null) nrsSelf = lastQ.o[ans[TOTAL-1]].nrsCat||'—';
+
+  // BBC class
+  const bbcClass = getBBCClass(adjEcon, origCult);
+
+  // Render
+  document.getElementById('progress-bar').style.display='none';
+  document.getElementById('survey-screen').style.display='none';
+  document.getElementById('checkpoint-screen').style.display='none';
+  document.getElementById('result-screen').style.display='block';
+
+  document.getElementById('r-name').textContent = adjClass.name;
+  document.getElementById('r-sub').textContent = adjClass.sub;
+  document.getElementById('r-desc').textContent = adjClass.desc;
+  document.getElementById('r-econ').textContent = adjEcon+'%';
+  document.getElementById('r-cult').textContent = origCult+'%';
+  setTimeout(()=>{
+    document.getElementById('r-econ-bar').style.width = adjEcon+'%';
+    document.getElementById('r-cult-bar').style.width = origCult+'%';
+  },100);
+  document.getElementById('r-traits').innerHTML = adjClass.traits.map(t=>`<li>${t}</li>`).join('');
+
+  // Track result
+  track('survey/result/' + adjClass.name.toLowerCase().replace(/\s+/g,'-'),
+        'Survey: Result — ' + adjClass.name + (skippedSupp ? ' (supp skipped)' : ' (full)'));
+  if(adjClass.name !== origClass.name){
+    track('survey/result/class-shifted', 'Survey: Class shifted by inherited wealth — '+origClass.name+' → '+adjClass.name);
+  }
+
+  // Comparisons
+  document.getElementById('comp-original-val').textContent = origClass.name;
+  document.getElementById('comp-adjusted-val').textContent = adjClass.name;
+  document.getElementById('comp-bbc').textContent = bbcClass;
+  document.getElementById('comp-self').textContent = nrsSelf !== '—' ? `Grade ${nrsSelf}` : '— (skipped)';
+
+  const changed = origClass.name !== adjClass.name;
+  if(changed){
+    document.getElementById('comp-adjusted').classList.add('changed');
+    const delta = adjEcon - origEcon;
+    const msg=document.getElementById('iw-delta-msg');
+    msg.style.display='block';
+    msg.className='iw-delta up';
+    msg.innerHTML=`<strong>Inherited wealth factors added ${delta} points to your economic score</strong> — shifting your classification from <em>${origClass.name}</em> to <em>${adjClass.name}</em>. This is the structural gap in the original methodology.`;
+  } else {
+    const delta=adjEcon-origEcon;
+    if(delta>0){
+      const msg=document.getElementById('iw-delta-msg');
+      msg.style.display='block';
+      msg.className='iw-delta same';
+      msg.innerHTML=`Inherited wealth factors added ${delta} points to your economic score but didn't change your classification. The structural gap exists — it's just contained within the same category in your case.`;
+    }
+  }
+
+  if(skippedSupp){
+    document.getElementById('comp-adjusted-val').textContent = origClass.name+' (unadjusted)';
+    document.getElementById('comp-adjusted-note').textContent = 'Supplementary questions skipped';
+    document.getElementById('comp-self').textContent = '— (skipped)';
+  }
+
+  buildMap(adjEcon, origCult, adjClass);
+}
+
+function findClass(e,c){
+  return CLASSES.find(cl=>e>=cl.eL&&e<=cl.eH&&c>=cl.cL&&c<=cl.cH) || closest(e,c);
+}
+
+function closest(e,c){
+  let best=CLASSES[0],bd=9999;
+  CLASSES.forEach(cl=>{
+    const cx=(cl.eL+cl.eH)/2,cy=(cl.cL+cl.cH)/2;
+    const d=Math.sqrt((e-cx)**2+(c-cy)**2);
+    if(d<bd){bd=d;best=cl;}
+  });
+  return best;
+}
+
+function buildMap(e,c,matched){
+  const map=document.getElementById('class-map');
+  const w=map.clientWidth||400,h=map.clientHeight||200;
+  CLASSES.forEach(cl=>{
+    const dot=document.createElement('div');
+    dot.className='map-dot'+(cl===matched?' you':'');
+    dot.style.left=((cl.mx/100)*(w-24)+12)+'px';
+    dot.style.top=(((100-cl.my)/100)*(h-24)+12)+'px';
+    const lbl=document.createElement('span');
+    lbl.className='map-dot-lbl';
+    lbl.textContent=cl===matched?'YOU':cl.name.replace('The ','');
+    dot.appendChild(lbl);
+    map.appendChild(dot);
+  });
+}
+
+function resetSurvey(){
+  document.getElementById('result-screen').style.display='none';
+  const map=document.getElementById('class-map');
+  map.innerHTML='<div class="map-hline"></div><div class="map-vline"></div>';
+  ans=[]; curQ=0; provEcon=0; provCult=0; provClass=null; iwScore=0; skippedSupp=false;
+  document.getElementById('progress-bar').style.display='none';
+  document.getElementById('checkpoint-screen').style.display='none';
+  document.getElementById('phase-bar-label').textContent='Part 1 — Original methodology (questions 1–20)';
+  document.getElementById('phase-bar-label').className='phase-label';
+  document.getElementById('prog-fill').className='prog-fill';
+  document.getElementById('iw-delta-msg').style.display='none';
+  document.getElementById('comp-adjusted').classList.remove('changed');
+  document.getElementById('intro-screen').style.display='block';
+}
+</script>
+</body>
+</html>
